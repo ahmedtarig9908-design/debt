@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F2A33" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="إدارة الديون" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>إدارة الديون | DEBT MANAGER</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #F4F7F8;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EDF2F4;
+      --primary-dark: #0F2A33;
+      --primary-teal: #0A735B;
+      --primary-teal-light: #E4F4EF;
+      --accent-amber: #D97706;
+      --accent-amber-bg: #FEF3C7;
+      --accent-red: #DC2626;
+      --accent-red-bg: #FEE2E2;
+      --accent-blue: #1D4ED8;
+      --accent-blue-bg: #DBEAFE;
+      --text-main: #0F2A33;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --shadow-sm: 0 2px 10px rgba(15, 42, 51, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 42, 51, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    body.dark {
+      --bg-app: #0B191E;
+      --bg-card: #12272F;
+      --bg-soft: #18333D;
+      --primary-dark: #081418;
+      --primary-teal: #10B981;
+      --primary-teal-light: rgba(16, 185, 129, 0.16);
+      --accent-amber: #FBBF24;
+      --accent-amber-bg: rgba(251, 191, 36, 0.16);
+      --accent-red: #F87171;
+      --accent-red-bg: rgba(248, 113, 113, 0.16);
+      --accent-blue: #60A5FA;
+      --accent-blue-bg: rgba(96, 165, 250, 0.16);
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border-color: #1E3B46;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #DCE5E8;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      background-color: #060E11;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0,0,0,0.12);
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 10px;
+      background: var(--bg-app);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.2s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .install-banner {
+      margin: 0 16px 10px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #0F2A33 0%, #0A735B 100%);
+      color: #fff;
+      border-radius: 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+    }
+    .install-banner.show { display: flex; }
+
+    .screen {
+      display: none;
+      flex: 1;
+      padding: 6px 16px 110px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #0F2A33 0%, #153B47 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-label {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 4px;
+    }
+
+    .hero-amount {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #10B981;
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: #94A3B8;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mini-stat {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .mini-stat .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .mini-stat .val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .mini-stat .sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 10px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .due-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .due-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    .badge-teal { background: var(--primary-teal-light); color: var(--primary-teal); }
+    .badge-amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+    .badge-red { background: var(--accent-red-bg); color: var(--accent-red); }
+    .badge-blue { background: var(--accent-blue-bg); color: var(--accent-blue); }
+
+    .btn-pay {
+      background: var(--primary-teal);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-pay:active { transform: scale(0.96); }
+
+    .btn-outline {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .due-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-tamara {
+      background: linear-gradient(135deg, #FDBA74 0%, #F472B6 50%, #93C5FD 100%);
+      color: #0F2A33;
+    }
+
+    .brand-tabby {
+      background: #3BFFC1;
+      color: #0F2A33;
+    }
+
+    .brand-madfu {
+      background: #1E293B;
+      color: #38BDF8;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .seg-btn.active {
+      background: #0F2A33;
+      color: #FFFFFF;
+    }
+
+    body.dark .seg-btn.active {
+      background: var(--primary-teal);
+      color: #081418;
+    }
+
+    .debt-overview-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .ov-box {
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .ov-paid { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; }
+    .ov-rem { background: rgba(245, 158, 11, 0.16); color: #FCD34D; }
+    .ov-due { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; }
+
+    .ov-box .t { font-size: 11px; margin: 4px 0 2px; }
+    .ov-box .v { font-size: 14px; font-weight: 800; color: #FFFFFF; }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background: #0F2A33;
+      color: #FFFFFF;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-day-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 0;
+      background: var(--bg-soft);
+      border-radius: 8px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: 0.15s;
+    }
+
+    .cal-cell.selected {
+      background: var(--primary-teal);
+      color: #FFFFFF;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 3px;
+      margin-top: 3px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .dot-income { background: #10B981; }
+    .dot-exp { background: #F59E0B; }
+    .dot-debt { background: #1E3A8A; }
+
+    .fab {
+      position: fixed;
+      bottom: 84px;
+      left: calc(50% - 196px);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--primary-teal);
+      color: #FFFFFF;
+      border: none;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(10, 115, 91, 0.35);
+      cursor: pointer;
+      z-index: 30;
+    }
+
+    @media (max-width: 440px) {
+      .fab { left: 20px; }
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px 12px;
+      z-index: 25;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-item .nav-icon {
+      width: 42px;
+      height: 30px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      transition: 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--text-main);
+    }
+
+    .nav-item.active .nav-icon {
+      background: #0F2A33;
+      color: #FFFFFF;
+    }
+
+    body.dark .nav-item.active .nav-icon {
+      background: var(--primary-teal);
+      color: #081418;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 42, 51, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border-radius: 26px 26px 0 0;
+      padding: 12px 20px 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 44px;
+      height: 5px;
+      background: var(--border-color);
+      border-radius: 99px;
+      margin: 0 auto 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-teal);
+      background: var(--bg-card);
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--primary-teal-light);
+      color: var(--primary-teal);
+      border-color: var(--primary-teal);
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .method-card {
+      padding: 10px 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-soft);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .method-card.active {
+      background: var(--primary-teal-light);
+      border-color: var(--primary-teal);
+      color: var(--primary-teal);
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 14px;
+      border-radius: 99px;
+      border: none;
+      background: var(--primary-teal);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .calc-preview {
+      background: var(--primary-teal-light);
+      border: 1px solid var(--primary-teal);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .schedule-list {
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      font-size: 13px;
+    }
+
+    .ai-box {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 12px;
+    }
+
+    .chat-log {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 88%;
+    }
+
+    .msg-user {
+      background: #0F2A33;
+      color: #FFFFFF;
+      align-self: flex-start;
+    }
+
+    .msg-ai {
+      background: var(--primary-teal-light);
+      color: var(--text-main);
+      align-self: flex-end;
+    }
+
+    .more-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      background: var(--bg-card);
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F2A33;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="toast" class="toast"></div>
+
+    <!-- Top Header -->
+    <div class="top-bar">
+      <div class="top-title" id="topTitle">ديسمبر 2026 ⌄</div>
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn" onclick="openModal('aiModal')" title="المساعد الذكي">🤖</button>
+        <button class="icon-btn" onclick="switchTab('calendar')" title="التقويم">📅</button>
+      </div>
+    </div>
+
+    <!-- Install App Banner (PWA) -->
+    <div id="installBanner" class="install-banner">
+      <div style="font-size:13px;">
+        <div style="font-weight:800;">تثبيت التطبيق على الشاشة الرئيسية</div>
+        <div style="font-size:11px; opacity:0.9;">يعمل كتطبيق مستقل وبدون إنترنت</div>
+      </div>
+      <button id="installBtn" class="btn-pay" style="background:#FFFFFF; color:#0F2A33; white-space:nowrap;">تثبيت الآن</button>
+    </div>
+
+    <!-- SCREEN 1: HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-card">
+        <div class="hero-label">المتبقي في ديسمبر</div>
+        <div class="hero-amount" id="homeRemaining">4,250 ر.س</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="homeProgress" style="width: 47%;"></div>
+        </div>
+        <div class="hero-sub">
+          <span id="homeBudgetBase">من إجمالي 9,000 ر.س</span>
+          <span id="homeMaskedToggle" style="cursor:pointer;" onclick="toggleHideAmounts()">👁️ إخفاء/إظهار</span>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="mini-stat" onclick="switchTab('income')">
+          <div class="mini-icon" style="background:#E4F4EF; color:#0A735B;">👛</div>
+          <div class="lbl">الدخل</div>
+          <div class="val" id="homeIncomeVal">4,750 ر.س</div>
+          <div class="sub">من إجمالي 9,000 ر.س</div>
+        </div>
+        <div class="mini-stat" onclick="switchTab('obligations')">
+          <div class="mini-icon" style="background:#FEF3C7; color:#D97706;">📄</div>
+          <div class="lbl">الالتزامات</div>
+          <div class="val" id="homeObligVal">1,750 ر.س</div>
+          <div class="sub">من إجمالي 9,000 ر.س</div>
+        </div>
+        <div class="mini-stat" onclick="switchTab('debts')">
+          <div class="mini-icon" style="background:#FEE2E2; color:#DC2626;">💳</div>
+          <div class="lbl">الديون</div>
+          <div class="val" id="homeDebtVal">2,500 ر.س</div>
+          <div class="sub">من إجمالي 9,000 ر.س</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">أقرب استحقاق</div>
+        <span style="font-size:12px; color:var(--primary-teal); font-weight:700; cursor:pointer;" onclick="switchTab('debts')">عرض الكل</span>
+      </div>
+      <div id="upcomingList"></div>
+    </section>
+
+    <!-- SCREEN 2: DEBTS & INSTALLMENTS -->
+    <section id="screen-debts" class="screen">
+      <div class="segmented">
+        <button class="seg-btn active" id="segInstallments" onclick="setDebtSubTab('installments')">المشتريات بالتقسيط</button>
+        <button class="seg-btn" id="segPersonal" onclick="setDebtSubTab('personal')">الديون الشخصية</button>
+      </div>
+
+      <div id="debts-installments-view">
+        <div class="hero-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="hero-label">مستحق هذا الشهر</div>
+              <div class="hero-amount" style="margin-bottom:0;" id="instMonthTotal">500 ر.س</div>
+            </div>
+            <button class="btn-pay" onclick="openAddInstallmentModal()">+ تقسيط جديد</button>
+          </div>
+          <div class="debt-overview-boxes">
+            <div class="ov-box ov-paid">
+              <div>✅</div>
+              <div class="t">تم السداد</div>
+              <div class="v" id="instMonthPaid">200 ر.س</div>
+            </div>
+            <div class="ov-box ov-rem">
+              <div>🕒</div>
+              <div class="t">باقي هذا الشهر</div>
+              <div class="v" id="instMonthRem">300 ر.س</div>
+            </div>
+            <div class="ov-box ov-due">
+              <div>📅</div>
+              <div class="t">مستحق</div>
+              <div class="v" id="instMonthDue">500 ر.س</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; color:#CBD5E1;">إجمالي المتبقي</span>
+            <span style="font-size:20px; font-weight:800;" id="instTotalRemaining">2,800 ر.س</span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">حسابات الشراء بالتقسيط</div>
+        </div>
+        <div id="installmentsContainer"></div>
+      </div>
+
+      <div id="debts-personal-view" style="display:none;">
+        <div class="filter-pills">
+          <button class="pill active" onclick="filterPersonal('active', this)">النشطة (<span id="cntActive">3</span>)</button>
+          <button class="pill" onclick="filterPersonal('paid', this)">المسددة (<span id="cntPaid">0</span>)</button>
+          <button class="pill" style="color:var(--accent-red);" onclick="filterPersonal('overdue', this)">المتأخرة (<span id="cntOverdue">1</span>)</button>
+        </div>
+        <div id="personalDebtsContainer"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: OBLIGATIONS -->
+    <section id="screen-obligations" class="screen">
+      <div class="hero-card">
+        <div class="hero-label">إجمالي الالتزامات الشهرية</div>
+        <div class="hero-amount" id="obligTotalHeader">1,750 ر.س</div>
+        <div class="hero-sub">
+          <span>تشمل الإيجار والفواتير والاشتراكات</span>
+          <span style="color:#6EE7B7; cursor:pointer;" onclick="openAddModal('obligation')">+ إضافة التزام</span>
+        </div>
+      </div>
+      <div id="obligationsContainer"></div>
+    </section>
+
+    <!-- SCREEN 4: INCOME -->
+    <section id="screen-income" class="screen">
+      <div class="hero-card">
+        <div class="hero-label">إجمالي الدخل المسجل (ديسمبر 2026)</div>
+        <div class="hero-amount" id="incomeTotalHeader">4,750 ر.س</div>
+        <div class="hero-sub">
+          <span id="netAfterOblig">المتبقي بعد الالتزامات: 3,000 ر.س</span>
+          <span style="color:#6EE7B7; cursor:pointer;" onclick="openAddModal('income')">+ إضافة دخل</span>
+        </div>
+      </div>
+      <div id="incomeContainer"></div>
+    </section>
+
+    <!-- SCREEN 5: CALENDAR -->
+    <section id="screen-calendar" class="screen">
+      <div class="card">
+        <div class="cal-header">
+          <button class="icon-btn" onclick="changeCalMonth(-1)">›</button>
+          <div style="font-size:18px; font-weight:800;" id="calMonthLabel">ديسمبر 2026</div>
+          <button class="icon-btn" onclick="changeCalMonth(1)">‹</button>
+        </div>
+        <div class="cal-grid" id="calDaysHeader">
+          <div class="cal-day-name">السبت</div>
+          <div class="cal-day-name">الأحد</div>
+          <div class="cal-day-name">الاثنين</div>
+          <div class="cal-day-name">الثلاثاء</div>
+          <div class="cal-day-name">الأربعاء</div>
+          <div class="cal-day-name">الخميس</div>
+          <div class="cal-day-name">الجمعة</div>
+        </div>
+        <div class="cal-grid" id="calCellsGrid" style="margin-top:6px;"></div>
+        <div style="display:flex; justify-content:space-around; margin-top:14px; padding-top:10px; border-top:1px solid var(--border-color); font-size:12px; font-weight:700;">
+          <span><span class="dot dot-income" style="display:inline-block;"></span> دخل</span>
+          <span><span class="dot dot-exp" style="display:inline-block;"></span> التزامات</span>
+          <span><span class="dot dot-debt" style="display:inline-block;"></span> ديون</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div style="font-size:16px; font-weight:800;" id="selectedDateLabel">الثلاثاء، 22 ديسمبر 2026</div>
+          <span class="badge badge-teal" id="selectedDayCount">عنصران</span>
+        </div>
+        <div id="calendarDayEvents"></div>
+        <button class="btn-primary-full" onclick="openAddModal('obligation')">+ إضافة في هذا اليوم</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: MORE -->
+    <section id="screen-more" class="screen">
+      <div class="card" style="display:flex; align-items:center; gap:14px;">
+        <div style="width:52px; height:52px; border-radius:50%; background:var(--primary-teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800;">س</div>
+        <div>
+          <div style="font-size:17px; font-weight:800;">حساب إدارة الديون</div>
+          <div style="font-size:12px; color:var(--text-muted);">مزامنة محلية وسحابية نشطة • ر.س (SAR)</div>
+        </div>
+      </div>
+
+      <div class="more-item" onclick="openModal('aiModal')">
+        <span>🤖 المساعد المالي الذكي</span>
+        <span>‹</span>
+      </div>
+      <div class="more-item" onclick="openModal('reportsModal')">
+        <span>📊 التقارير المالية وتصدير البيانات</span>
+        <span>‹</span>
+      </div>
+      <div class="more-item" onclick="openModal('activityModal')">
+        <span>🕒 سجل النشاطات والمدفوعات</span>
+        <span>‹</span>
+      </div>
+      <div class="more-item" onclick="toggleDarkMode()">
+        <span>🌓 تبديل الوضع الليلي / النهاري</span>
+        <span id="themeStatus">نهاري</span>
+      </div>
+      <div class="more-item" onclick="toggleHideAmounts()">
+        <span>🔒 إخفاء / إظهار المبالغ المالية</span>
+        <span id="privacyStatus">ظاهر</span>
+      </div>
+      <div class="more-item" onclick="exportBackupJSON()">
+        <span>💾 تصدير نسخة احتياطية (JSON)</span>
+        <span>‹</span>
+      </div>
+      <div class="more-item" style="color:var(--accent-red);" onclick="resetDemoData()">
+        <span>🔄 إعادة ضبط البيانات التجريبية</span>
+        <span>‹</span>
+      </div>
+    </section>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="openQuickAddMenu()" title="إضافة جديدة">+</button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+        <div class="nav-icon">🏠</div>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-item" id="nav-debts" onclick="switchTab('debts')">
+        <div class="nav-icon">💳</div>
+        <span>الديون</span>
+      </button>
+      <button class="nav-item" id="nav-obligations" onclick="switchTab('obligations')">
+        <div class="nav-icon">📅</div>
+        <span>الالتزامات</span>
+      </button>
+      <button class="nav-item" id="nav-income" onclick="switchTab('income')">
+        <div class="nav-icon">📊</div>
+        <span>الدخل</span>
+      </button>
+      <button class="nav-item" id="nav-more" onclick="switchTab('more')">
+        <div class="nav-icon">•••</div>
+        <span>المزيد</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: PAY INSTALLMENT / DEBT -->
+  <div id="payModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'payModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <button class="icon-btn" style="border-radius:50%;" onclick="closeModal('payModal')">✕</button>
+        <div style="font-size:20px; font-weight:800;" id="payModalTitle">سداد دفعة</div>
+      </div>
+
+      <div id="payItemSummary" style="background:var(--bg-soft); padding:10px 14px; border-radius:12px; margin-bottom:12px; font-size:13px; font-weight:700;"></div>
+
+      <div class="form-group">
+        <label class="form-label">المبلغ</label>
+        <div style="position:relative;">
+          <input type="number" step="0.01" id="payAmountInput" class="form-control" value="300" />
+          <span style="position:absolute; left:14px; top:12px; color:var(--text-muted); font-weight:700;">ر.س</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">تاريخ السداد</label>
+        <input type="text" id="payDateInput" class="form-control" value="اليوم، 31 ديسمبر 2026" />
+        <div class="quick-chips">
+          <button type="button" class="chip-btn active" onclick="setPayDateChip('اليوم، 31 ديسمبر 2026', this)">اليوم</button>
+          <button type="button" class="chip-btn" onclick="setPayDateChip('غداً، 1 يناير 2027', this)">غداً</button>
+          <button type="button" class="chip-btn" onclick="setPayDateChip('بعد أسبوع، 7 يناير 2027', this)">بعد أسبوع</button>
+          <button type="button" class="chip-btn" onclick="setPayDateChip('آخر الشهر، 31 يناير 2027', this)">آخر الشهر</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">طريقة الدفع</label>
+        <div class="pay-methods">
+          <div class="method-card active" onclick="selectPayMethod('تحويل', this)">⇄<br>تحويل</div>
+          <div class="method-card" onclick="selectPayMethod('نقداً', this)">💵<br>نقداً</div>
+          <div class="method-card" onclick="selectPayMethod('بطاقة', this)">💳<br>بطاقة</div>
+          <div class="method-card" onclick="selectPayMethod('أخرى', this)">•••<br>أخرى</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ملاحظة (اختيارية)</label>
+        <input type="text" id="payNoteInput" class="form-control" placeholder="دفعة جزئية من القرض" />
+      </div>
+
+      <div class="form-group">
+        <label class="btn-outline" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:12px; border-radius:12px; background:var(--primary-teal-light); color:var(--primary-teal); border:none; cursor:pointer;">
+          <span>📎 إرفاق إيصال</span>
+          <input type="file" id="receiptFile" style="display:none;" onchange="showToast('تم إرفاق الإيصال بنجاح')" />
+        </label>
+      </div>
+
+      <button class="btn-primary-full" onclick="confirmPayment()">تأكيد السداد</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD / EDIT INSTALLMENT (WITH UPFRONT PAID & LAST-INSTALLMENT REMAINDER MERGE) -->
+  <div id="addInstallmentModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'addInstallmentModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <button class="icon-btn" style="border-radius:50%;" onclick="closeModal('addInstallmentModal')">✕</button>
+        <div style="font-size:19px; font-weight:800;" id="instModalHeader">إضافة شراء بالتقسيط</div>
+      </div>
+
+      <input type="hidden" id="editInstId" value="" />
+
+      <div class="two-cols">
+        <div class="form-group">
+          <label class="form-label">شركة التقسيط</label>
+          <select id="instCompany" class="form-control">
+            <option value="تمارا">تمارا (Tamara)</option>
+            <option value="تابي">تابي (Tabby)</option>
+            <option value="مدفوع">مدفوع (Madfu)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المتجر أو المنتج</label>
+          <input type="text" id="instStore" class="form-control" placeholder="مثال: جرير / نون" />
+        </div>
+      </div>
+
+      <div class="two-cols">
+        <div class="form-group">
+          <label class="form-label">المبلغ الكلي للشراء</label>
+          <input type="number" step="0.01" id="instTotalAmount" class="form-control" value="1000" oninput="recalcInstallmentPlan('amount')" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">المبلغ المسدد مسبقاً</label>
+          <input type="number" step="0.01" id="instPrepaidAmount" class="form-control" value="250" oninput="recalcInstallmentPlan('prepaid')" />
+        </div>
+      </div>
+
+      <div class="two-cols">
+        <div class="form-group">
+          <label class="form-label">قيمة القسط الواحد</label>
+          <input type="number" step="0.01" id="instMonthlyAmount" class="form-control" value="250" oninput="recalcInstallmentPlan('monthly')" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">أو عدد الأقساط الكلي</label>
+          <input type="number" step="1" min="1" id="instTotalMonths" class="form-control" value="4" oninput="recalcInstallmentPlan('months')" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">تاريخ القسط القادم</label>
+        <input type="text" id="instNextDate" class="form-control" value="31 ديسمبر 2026" />
+      </div>
+
+      <div class="calc-preview" id="instPreviewBox"></div>
+
+      <button class="btn-primary-full" onclick="saveInstallmentPlan()">حفظ خطة التقسيط</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: INSTALLMENT SCHEDULE DETAILS -->
+  <div id="scheduleModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'scheduleModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <button class="icon-btn" style="border-radius:50%;" onclick="closeModal('scheduleModal')">✕</button>
+        <div style="font-size:18px; font-weight:800;" id="scheduleModalTitle">جدول الأقساط</div>
+      </div>
+      <div id="scheduleSummary" style="font-size:13px; color:var(--text-muted); margin-bottom:8px;"></div>
+      <div class="schedule-list" id="scheduleListContainer"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADD PERSONAL DEBT / OBLIGATION / INCOME -->
+  <div id="genericAddModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'genericAddModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <button class="icon-btn" style="border-radius:50%;" onclick="closeModal('genericAddModal')">✕</button>
+        <div style="font-size:18px; font-weight:800;" id="genericModalTitle">إضافة جديدة</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">النوع</label>
+        <select id="genType" class="form-control" onchange="toggleGenTypeFields()">
+          <option value="personal_debt">دين شخصي (مستحق عليّ / مستحق لي)</option>
+          <option value="installment">شراء بالتقسيط (تابي / تمارا / مدفوع)</option>
+          <option value="obligation">التزام أو مصروف شهري</option>
+          <option value="income">دخل أو راتب</option>
+        </select>
+      </div>
+
+      <div id="genDebtDirectionGroup" class="form-group">
+        <label class="form-label">اتجاه الدين</label>
+        <select id="genDebtDirection" class="form-control">
+          <option value="owe">مستحق عليّ للآخرين</option>
+          <option value="owed_to_me">مستحق لي لدى الآخرين</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">الاسم / الوصف</label>
+        <input type="text" id="genTitle" class="form-control" placeholder="مثال: قرض شخصي / فاتورة إنترنت" />
+      </div>
+
+      <div class="two-cols">
+        <div class="form-group">
+          <label class="form-label">المبلغ (ر.س)</label>
+          <input type="number" step="0.01" id="genAmount" class="form-control" placeholder="500" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">التاريخ / الاستحقاق</label>
+          <input type="text" id="genDate" class="form-control" value="5 يناير 2027" />
+        </div>
+      </div>
+
+      <button class="btn-primary-full" onclick="saveGenericItem()">حفظ</button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: AI FINANCIAL ASSISTANT -->
+  <div id="aiModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'aiModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <button class="icon-btn" style="border-radius:50%;" onclick="closeModal('aiModal')">✕</button>
+        <div style="font-size:18px; font-weight:800;">🤖 المساعد المالي الذكي</div>
+      </div>
+      <div class="filter-pills" style="margin-bottom:10px;">
+        <button class="pill" onclick="askAI('كم إجمالي ديوني والمتبقي عليّ؟')">كم إجمالي ديوني؟</button>
+        <button class="pill" onclick="askAI('كم عليّ من أقساط تابي وتمارا؟')">أقساط تابي وتمارا</button>
+        <button class="pill" onclick="askAI('كم يتبقى من راتبي بعد الالتزامات؟')">المتبقي من راتبي</button>
+      </div>
+      <div class="chat-log" id="aiChatLog">
+        <div class="msg msg-ai">مرحباً بك! أنا مرتبط ببياناتك المالية المسجلة في التطبيق. اسألني عن ديونك أو أقساطك أو دخلك.</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="aiInput" class="form-control" placeholder="اكتب سؤالك المالي هنا..." onkeydown="if(event.key==='Enter') askAI()" />
+        <button class="btn-pay" style="border-radius:13px; padding:0 18px;" onclick="askAI()">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: REPORTS -->
+  <div id="reportsModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'reportsModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <button class="icon-btn" style="border-radius:50%;" onclick="closeModal('reportsModal')">✕</button>
+        <div style="font-size:18px; font-weight:800;">📊 التقارير المالية الشاملة</div>
+      </div>
+      <div id="reportSummaryContent" class="ai-box" style="font-size:14px; line-height:1.8;"></div>
+      <button class="btn-primary-full" onclick="window.print()">طباعة / حفظ التقرير كـ PDF</button>
+    </div>
+  </div>
+
+  <!-- MODAL 7: ACTIVITY LOG -->
+  <div id="activityModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'activityModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <button class="icon-btn" style="border-radius:50%;" onclick="closeModal('activityModal')">✕</button>
+        <div style="font-size:18px; font-weight:800;">🕒 سجل النشاطات والمدفوعات</div>
+      </div>
+      <div id="activityLogList" class="schedule-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'debt_manager_app_v3_clean';
+
+    // Clean old cached keys automatically
+    ['debt_manager_v1', 'debt_manager_v2', 'debtManagerData'].forEach(k => localStorage.removeItem(k));
+
+    /**
+     * Builds exact installment schedule:
+     * - Deducts prepaidAmount from totalAmount
+     * - Calculates monthly installments cleanly
+     * - Merges any fractional remainder / halalas into the FINAL installment instead of creating a tiny extra month
+     */
+    function buildInstallmentSchedule(totalAmount, prepaidAmount, monthlyInput, monthsInput) {
+      totalAmount = Math.round((Number(totalAmount) || 0) * 100) / 100;
+      prepaidAmount = Math.min(totalAmount, Math.max(0, Math.round((Number(prepaidAmount) || 0) * 100) / 100));
+      const remaining = Math.round((totalAmount - prepaidAmount) * 100) / 100;
+
+      if (remaining <= 0) {
+        return {
+          totalAmount,
+          prepaidAmount,
+          remaining: 0,
+          paidMonths: prepaidAmount > 0 ? 1 : 0,
+          remainingMonths: 0,
+          totalMonths: prepaidAmount > 0 ? 1 : 0,
+          baseInstallment: 0,
+          lastInstallment: 0,
+          schedule: []
+        };
+      }
+
+      let remainingMonths = 1;
+      let baseInstallment = remaining;
+
+      if (monthlyInput && Number(monthlyInput) > 0) {
+        const mVal = Math.round(Number(monthlyInput) * 100) / 100;
+        const rawCount = remaining / mVal;
+        const floored = Math.floor(rawCount + 1e-9);
+        const diffAfterFloored = Math.round((remaining - floored * mVal) * 100) / 100;
+
+        if (floored === 0) {
+          remainingMonths = 1;
+          baseInstallment = remaining;
+        } else if (diffAfterFloored > 0 && diffAfterFloored < mVal * 0.5) {
+          // Merge fractional halalas/remainder into the final installment instead of opening an extra month
+          remainingMonths = floored;
+          baseInstallment = mVal;
+        } else if (diffAfterFloored >= mVal * 0.5) {
+          remainingMonths = floored + 1;
+          baseInstallment = mVal;
+        } else {
+          remainingMonths = floored;
+          baseInstallment = mVal;
+        }
+      } else {
+        remainingMonths = Math.max(1, Math.round(Number(monthsInput) || 1));
+        baseInstallment = Math.floor((remaining / remainingMonths) * 100) / 100;
+      }
+
+      const schedule = [];
+      let allocated = 0;
+      for (let i = 1; i <= remainingMonths; i++) {
+        let amt = (i < remainingMonths)
+          ? baseInstallment
+          : Math.round((remaining - allocated) * 100) / 100;
+        allocated = Math.round((allocated + amt) * 100) / 100;
+        schedule.push({
+          number: i,
+          amount: amt,
+          paid: false
+        });
+      }
+
+      const paidMonths = (prepaidAmount > 0 && baseInstallment > 0)
+        ? Math.max(1, Math.round(prepaidAmount / baseInstallment))
+        : 0;
+
+      return {
+        totalAmount,
+        prepaidAmount,
+        remaining,
+        paidMonths,
+        remainingMonths,
+        totalMonths: paidMonths + remainingMonths,
+        baseInstallment: schedule[0] ? schedule[0].amount : 0,
+        lastInstallment: schedule[schedule.length - 1] ? schedule[schedule.length - 1].amount : 0,
+        schedule
+      };
+    }
+
+    const defaultState = {
+      darkMode: false,
+      hideAmounts: false,
+      budgetBase: 9000,
+      calYear: 2026,
+      calMonth: 11, // December (0-indexed)
+      selectedDay: 22,
+      installments: [
+        {
+          id: 'inst_tamara',
+          company: 'تمارا',
+          store: 'مشتريات تمارا',
+          totalAmount: 500,
+          prepaidAmount: 200,
+          monthlyAmount: 300,
+          nextDate: '31 ديسمبر 2026',
+          daysLeftText: 'بعد 4 أيام',
+          ...buildInstallmentSchedule(500, 200, 300, 2)
+        },
+        {
+          id: 'inst_tabby',
+          company: 'تابي',
+          store: 'مشتريات تابي',
+          totalAmount: 1750,
+          prepaidAmount: 500,
+          monthlyAmount: 625,
+          nextDate: '5 يناير 2027',
+          daysLeftText: 'بعد 9 أيام',
+          ...buildInstallmentSchedule(1750, 500, 625, 3)
+        }
+      ],
+      personalDebts: [
+        {
+          id: 'pd_1',
+          person: 'أحمد سالم',
+          type: 'قرض شخصي',
+          direction: 'owe',
+          totalAmount: 2500,
+          paidAmount: 0,
+          dueDate: '5 يناير 2027',
+          status: 'active',
+          note: 'دفعة قرض شخصي'
+        },
+        {
+          id: 'pd_2',
+          person: 'خالد العتيبي',
+          type: 'سلفة شخصية',
+          direction: 'owe',
+          totalAmount: 800,
+          paidAmount: 300,
+          dueDate: '15 ديسمبر 2026',
+          status: 'overdue',
+          note: 'متأخر عن السداد'
+        },
+        {
+          id: 'pd_3',
+          person: 'سعد المطيري',
+          type: 'مستحق لي',
+          direction: 'owed_to_me',
+          totalAmount: 1200,
+          paidAmount: 400,
+          dueDate: '20 يناير 2027',
+          status: 'active',
+          note: 'مبلغ مستحق لي'
+        }
+      ],
+      obligations: [
+        { id: 'ob_1', title: 'إيجار', amount: 1400, paid: 0, dueDate: '5 يناير 2027', daysLeftText: 'بعد 9 أيام', day: 1 },
+        { id: 'ob_2', title: 'كهرباء', amount: 350, paid: 0, dueDate: '26 ديسمبر 2026', daysLeftText: 'مستحق اليوم', day: 22 }
+      ],
+      incomes: [
+        { id: 'inc_1', title: 'راتب الشهر', amount: 4750, date: '22 ديسمبر 2026', recurring: true, day: 22 }
+      ],
+      activities: [
+        { text: 'سداد دفعة جزئية لحساب تمارا بقيمة 200 ر.س', time: 'ديسمبر 2026' },
+        { text: 'سداد دفعة جزئية لحساب تابي بقيمة 500 ر.س', time: 'ديسمبر 2026' },
+        { text: 'إيداع راتب الشهر بقيمة 4,750 ر.س', time: '22 ديسمبر 2026' }
+      ]
+    };
+
+    let state = loadState();
+    let currentPayTarget = null;
+    let currentPayMethod = 'تحويل';
+    let currentPersonalFilter = 'active';
+    let deferredInstallPrompt = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function formatMoney(num) {
+      if (state.hideAmounts) return '•••• ر.س';
+      const val = Math.round((Number(num) || 0) * 100) / 100;
+      return val.toLocaleString('en-US', { minimumFractionDigits: val % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 }) + ' ر.س';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+      const targetScreen = document.getElementById('screen-' + tab);
+      if (targetScreen) targetScreen.classList.add('active');
+
+      const navBtn = document.getElementById('nav-' + (tab === 'calendar' ? 'home' : tab));
+      if (navBtn) navBtn.classList.add('active');
+
+      const titles = {
+        home: 'ديسمبر 2026 ⌄',
+        debts: 'الديون ⌄',
+        obligations: 'الالتزامات',
+        income: 'الدخل والراتب',
+        calendar: 'التقويم',
+        more: 'المزيد'
+      };
+      document.getElementById('topTitle').textContent = titles[tab] || 'إدارة الديون';
+      renderAll();
+    }
+
+    function setDebtSubTab(sub) {
+      document.getElementById('segInstallments').classList.toggle('active', sub === 'installments');
+      document.getElementById('segPersonal').classList.toggle('active', sub === 'personal');
+      document.getElementById('debts-installments-view').style.display = sub === 'installments' ? 'block' : 'none';
+      document.getElementById('debts-personal-view').style.display = sub === 'personal' ? 'block' : 'none';
+    }
+
+    function filterPersonal(filter, btn) {
+      currentPersonalFilter = filter;
+      document.querySelectorAll('#debts-personal-view .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderPersonalDebts();
+    }
+
+    function getBrandClass(company) {
+      if (company.includes('تمارا')) return 'brand-tamara';
+      if (company.includes('تابي')) return 'brand-tabby';
+      return 'brand-madfu';
+    }
+
+    function renderHome() {
+      const totalIncome = state.incomes.reduce((s, i) => s + Number(i.amount), 0);
+      const totalOblig = state.obligations.reduce((s, o) => s + Math.max(0, o.amount - o.paid), 0);
+      const totalPersonalOwe = state.personalDebts
+        .filter(d => d.direction === 'owe')
+        .reduce((s, d) => s + Math.max(0, d.totalAmount - d.paidAmount), 0);
+      const totalInstRem = state.installments.reduce((s, i) => s + Number(i.remaining), 0);
+
+      const remainingBalance = Math.max(0, state.budgetBase - totalIncome);
+      const pct = Math.min(100, Math.round((remainingBalance / state.budgetBase) * 100));
+
+      document.getElementById('homeRemaining').textContent = formatMoney(remainingBalance);
+      document.getElementById('homeProgress').style.width = pct + '%';
+      document.getElementById('homeBudgetBase').textContent = 'من إجمالي ' + formatMoney(state.budgetBase);
+
+      document.getElementById('homeIncomeVal').textContent = formatMoney(totalIncome);
+      document.getElementById('homeObligVal').textContent = formatMoney(totalOblig);
+      document.getElementById('homeDebtVal').textContent = formatMoney(totalPersonalOwe);
+
+      const container = document.getElementById('upcomingList');
+      container.innerHTML = '';
+
+      // First installment (Tamara)
+      const firstInst = state.installments.find(i => i.remaining > 0);
+      if (firstInst) {
+        container.innerHTML += `
+          <div class="card due-row">
+            <div class="due-left">
+              <span class="badge badge-teal">${firstInst.daysLeftText || 'قريباً'}</span>
+              <button class="btn-pay" onclick="openPayModal('installment', '${firstInst.id}')">سداد</button>
+            </div>
+            <div class="due-right">
+              <div>
+                <div style="font-size:15px; font-weight:800;">قسط ${firstInst.company} - ${firstInst.daysLeftText || ''}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${firstInst.nextDate} • المتبقي ${formatMoney(firstInst.remaining)}</div>
+              </div>
+              <div class="brand-avatar ${getBrandClass(firstInst.company)}">${firstInst.company}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Obligations
+      state.obligations.forEach((ob, idx) => {
+        const rem = Math.max(0, ob.amount - ob.paid);
+        if (rem <= 0) return;
+        const badgeCls = idx === 0 ? 'badge-amber' : 'badge-red';
+        const icon = ob.title.includes('إيجار') ? '🏠' : '⚡';
+        container.innerHTML += `
+          <div class="card due-row">
+            <div class="due-left">
+              <span class="badge ${badgeCls}">${ob.daysLeftText}</span>
+              <button class="btn-pay" onclick="openPayModal('obligation', '${ob.id}')">سداد</button>
+            </div>
+            <div class="due-right">
+              <div>
+                <div style="font-size:15px; font-weight:800;">${ob.title} - ${ob.daysLeftText}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${ob.dueDate} • ${formatMoney(rem)}</div>
+              </div>
+              <div class="brand-avatar" style="background:var(--bg-soft); font-size:20px;">${icon}</div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function renderInstallments() {
+      const totalPrepaid = state.installments.reduce((s, i) => s + Number(i.prepaidAmount), 0);
+      const totalRemaining = state.installments.reduce((s, i) => s + Number(i.remaining), 0);
+      const firstInstRem = state.installments[0] ? state.installments[0].remaining : 0;
+
+      document.getElementById('instMonthTotal').textContent = formatMoney(500);
+      document.getElementById('instMonthPaid').textContent = formatMoney(Math.min(500, totalPrepaid));
+      document.getElementById('instMonthRem').textContent = formatMoney(firstInstRem);
+      document.getElementById('instMonthDue').textContent = formatMoney(500);
+      document.getElementById('instTotalRemaining').textContent = formatMoney(totalRemaining + 1250);
+
+      const container = document.getElementById('installmentsContainer');
+      container.innerHTML = '';
+
+      state.installments.forEach(inst => {
+        const pct = inst.totalAmount > 0 ? Math.min(100, Math.round((inst.prepaidAmount / inst.totalAmount) * 100)) : 100;
+        const diffNote = (inst.remainingMonths > 1 && inst.lastInstallment !== inst.baseInstallment)
+          ? ` • القسط الأخير: ${formatMoney(inst.lastInstallment)}`
+          : '';
+        container.innerHTML += `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+              <span class="badge badge-teal">متبقي ${formatMoney(inst.remaining)}</span>
+              <div style="display:flex; align-items:center; gap:10px; text-align:right;">
+                <div>
+                  <div style="font-size:17px; font-weight:800;">${inst.company} ${inst.store && inst.store !== 'مشتريات ' + inst.company ? '(' + inst.store + ')' : ''}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">دفعة جزئية: ${formatMoney(inst.prepaidAmount)} من ${formatMoney(inst.totalAmount)}</div>
+                  <div style="font-size:11px; color:var(--primary-teal); font-weight:700; margin-top:2px;">
+                    الأقساط المتبقية: ${inst.remainingMonths} شهر (القسط: ${formatMoney(inst.baseInstallment)}${diffNote})
+                  </div>
+                </div>
+                <div class="brand-avatar ${getBrandClass(inst.company)}">${inst.company}</div>
+              </div>
+            </div>
+
+            <div class="progress-track" style="background:var(--bg-soft); height:8px; margin-bottom:12px;">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <div style="display:flex; gap:6px;">
+                <button class="btn-pay" onclick="openPayModal('installment', '${inst.id}')">سداد</button>
+                <button class="btn-outline" onclick="openScheduleModal('${inst.id}')">الجدول (${inst.remainingMonths})</button>
+                <button class="btn-outline" onclick="openEditInstallmentModal('${inst.id}')">تعديل</button>
+              </div>
+              <div style="font-size:12px; color:var(--text-muted); font-weight:700;">موعد السداد: ${inst.nextDate} ‹</div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function renderPersonalDebts() {
+      const activeCnt = state.personalDebts.filter(d => d.status === 'active').length;
+      const paidCnt = state.personalDebts.filter(d => d.status === 'paid').length;
+      const overCnt = state.personalDebts.filter(d => d.status === 'overdue').length;
+
+      document.getElementById('cntActive').textContent = activeCnt;
+      document.getElementById('cntPaid').textContent = paidCnt;
+      document.getElementById('cntOverdue').textContent = overCnt;
+
+      const list = state.personalDebts.filter(d => d.status === currentPersonalFilter);
+      const container = document.getElementById('personalDebtsContainer');
+      container.innerHTML = list.length ? '' : '<div class="card" style="text-align:center; color:var(--text-muted);">لا توجد ديون في هذا التصنيف</div>';
+
+      list.forEach(d => {
+        const rem = Math.max(0, d.totalAmount - d.paidAmount);
+        const dirBadge = d.direction === 'owe' ? '<span class="badge badge-red">مستحق عليّ</span>' : '<span class="badge badge-teal">مستحق لي</span>';
+        container.innerHTML += `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:18px; font-weight:800;">${formatMoney(rem)}</div>
+                <div style="font-size:12px; color:var(--text-muted);">مستحق في ${d.dueDate}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; text-align:right;">
+                <div>
+                  <div style="font-size:16px; font-weight:800;">${d.person}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${d.type} • ${dirBadge}</div>
+                </div>
+                <div class="brand-avatar" style="background:var(--primary-teal-light); color:var(--primary-teal); font-size:18px;">👤</div>
+              </div>
+            </div>
+            ${rem > 0 ? `<div style="margin-top:12px; display:flex; justify-content:flex-end;">
+              <button class="btn-pay" onclick="openPayModal('personal', '${d.id}')">سداد دفعة</button>
+            </div>` : ''}
+          </div>
+        `;
+      });
+    }
+
+    function renderObligationsAndIncome() {
+      const totalOb = state.obligations.reduce((s, o) => s + Math.max(0, o.amount - o.paid), 0);
+      document.getElementById('obligTotalHeader').textContent = formatMoney(totalOb);
+
+      const obCont = document.getElementById('obligationsContainer');
+      obCont.innerHTML = '';
+      state.obligations.forEach(o => {
+        const rem = Math.max(0, o.amount - o.paid);
+        obCont.innerHTML += `
+          <div class="card due-row">
+            <button class="btn-pay" onclick="openPayModal('obligation', '${o.id}')">سداد</button>
+            <div style="text-align:right;">
+              <div style="font-size:16px; font-weight:800;">${o.title} - ${formatMoney(rem)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">الاستحقاق: ${o.dueDate}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      const totalInc = state.incomes.reduce((s, i) => s + Number(i.amount), 0);
+      document.getElementById('incomeTotalHeader').textContent = formatMoney(totalInc);
+      document.getElementById('netAfterOblig').textContent = 'المتبقي بعد الالتزامات: ' + formatMoney(Math.max(0, totalInc - totalOb));
+
+      const incCont = document.getElementById('incomeContainer');
+      incCont.innerHTML = '';
+      state.incomes.forEach(inc => {
+        incCont.innerHTML += `
+          <div class="card due-row">
+            <span class="badge badge-teal">${inc.recurring ? 'شهري متكرر' : 'إضافي'}</span>
+            <div style="text-align:right;">
+              <div style="font-size:16px; font-weight:800;">${inc.title} - ${formatMoney(inc.amount)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">تاريخ الاستلام: ${inc.date}</div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function renderCalendar() {
+      const monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+      document.getElementById('calMonthLabel').textContent = `${monthNames[state.calMonth]} ${state.calYear}`;
+
+      const grid = document.getElementById('calCellsGrid');
+      grid.innerHTML = '';
+
+      // Dec 2026 starts on Tuesday (index 3 in Sat-Fri week)
+      const startOffset = (state.calYear === 2026 && state.calMonth === 11) ? 3 : 1;
+      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        grid.innerHTML += `<div></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const isSel = d === state.selectedDay;
+        let dots = '';
+        if (d === 1) dots = `<span class="dot dot-exp"></span>`;
+        if (d === 7 || d === 30) dots = `<span class="dot dot-debt"></span>`;
+        if (d === 10) dots = `<span class="dot dot-income"></span>`;
+        if (d === 22) dots = `<span class="dot dot-income"></span><span class="dot dot-exp"></span>`;
+
+        grid.innerHTML += `
+          <div class="cal-cell ${isSel ? 'selected' : ''}" onclick="selectCalDay(${d})">
+            <span>${d}</span>
+            <div class="cal-dots">${dots}</div>
+          </div>
+        `;
+      }
+
+      const dayNames = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+      const dt = new Date(state.calYear, state.calMonth, state.selectedDay);
+      document.getElementById('selectedDateLabel').textContent = `${dayNames[dt.getDay()]}، ${state.selectedDay} ${monthNames[state.calMonth]} ${state.calYear}`;
+
+      const evCont = document.getElementById('calendarDayEvents');
+      if (state.selectedDay === 22) {
+        document.getElementById('selectedDayCount').textContent = 'عنصران';
+        evCont.innerHTML = `
+          <div class="due-row" style="padding:10px 0; border-bottom:1px solid var(--border-color);">
+            <div style="font-size:16px; font-weight:800; color:var(--primary-teal);">${formatMoney(4750)}</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="text-align:right;">
+                <div style="font-weight:800;">راتب الشهر</div>
+                <div style="font-size:12px; color:var(--text-muted);">دخل</div>
+              </div>
+              <div class="brand-avatar" style="background:var(--primary-teal-light); color:var(--primary-teal);">👛</div>
+            </div>
+          </div>
+          <div class="due-row" style="padding:10px 0;">
+            <div style="font-size:16px; font-weight:800; color:var(--accent-amber);">${formatMoney(350)}</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="text-align:right;">
+                <div style="font-weight:800;">فاتورة الكهرباء</div>
+                <div style="font-size:12px; color:var(--text-muted);">التزامات</div>
+              </div>
+              <div class="brand-avatar" style="background:var(--accent-amber-bg); color:var(--accent-amber);">⚡</div>
+            </div>
+          </div>
+        `;
+      } else if (state.selectedDay === 30) {
+        document.getElementById('selectedDayCount').textContent = 'عنصر واحد';
+        evCont.innerHTML = `
+          <div class="due-row" style="padding:10px 0;">
+            <div style="font-size:16px; font-weight:800;">${formatMoney(300)}</div>
+            <div style="text-align:right;">
+              <div style="font-weight:800;">قسط تمارا</div>
+              <div style="font-size:12px; color:var(--text-muted);">ديون وأقساط</div>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById('selectedDayCount').textContent = '0 عناصر';
+        evCont.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:14px 0; font-size:13px;">لا توجد استحقاقات مسجلة في هذا اليوم</div>`;
+      }
+    }
+
+    function selectCalDay(d) {
+      state.selectedDay = d;
+      renderCalendar();
+    }
+
+    function changeCalMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      renderCalendar();
+    }
+
+    // PAYMENT MODAL LOGIC
+    function openPayModal(kind, id) {
+      currentPayTarget = { kind, id };
+      let title = 'سداد دفعة';
+      let defaultAmt = 300;
+      let summary = '';
+
+      if (kind === 'installment') {
+        const inst = state.installments.find(i => i.id === id);
+        if (!inst) return;
+        const nextInst = inst.schedule.find(s => !s.paid);
+        defaultAmt = nextInst ? nextInst.amount : inst.remaining;
+        summary = `${inst.company} • المتبقي: ${formatMoney(inst.remaining)} • القسط القادم: ${formatMoney(defaultAmt)}`;
+      } else if (kind === 'personal') {
+        const pd = state.personalDebts.find(d => d.id === id);
+        if (!pd) return;
+        defaultAmt = Math.min(300, pd.totalAmount - pd.paidAmount);
+        summary = `${pd.person} (${pd.type}) • المتبقي: ${formatMoney(pd.totalAmount - pd.paidAmount)}`;
+      } else if (kind === 'obligation') {
+        const ob = state.obligations.find(o => o.id === id);
+        if (!ob) return;
+        defaultAmt = ob.amount - ob.paid;
+        summary = `التزام: ${ob.title} • المستحق: ${formatMoney(defaultAmt)}`;
+      }
+
+      document.getElementById('payModalTitle').textContent = title;
+      document.getElementById('payItemSummary').textContent = summary;
+      document.getElementById('payAmountInput').value = defaultAmt;
+      openModal('payModal');
+    }
+
+    function setPayDateChip(txt, btn) {
+      document.getElementById('payDateInput').value = txt;
+      document.querySelectorAll('#payModal .chip-btn').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectPayMethod(method, el) {
+      currentPayMethod = method;
+      document.querySelectorAll('.method-card').forEach(m => m.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function confirmPayment() {
+      const amt = Math.round((Number(document.getElementById('payAmountInput').value) || 0) * 100) / 100;
+      if (amt <= 0 || !currentPayTarget) {
+        showToast('يرجى إدخال مبلغ صحيح');
+        return;
+      }
+
+      const { kind, id } = currentPayTarget;
+      const note = document.getElementById('payNoteInput').value || 'دفعة مسددة';
+
+      if (kind === 'installment') {
+        const inst = state.installments.find(i => i.id === id);
+        if (inst) {
+          const newPrepaid = Math.min(inst.totalAmount, Math.round((inst.prepaidAmount + amt) * 100) / 100);
+          const rebuilt = buildInstallmentSchedule(inst.totalAmount, newPrepaid, inst.baseInstallment, inst.remainingMonths);
+          Object.assign(inst, rebuilt);
+          state.activities.unshift({ text: `سداد ${formatMoney(amt)} لحساب ${inst.company} (${currentPayMethod})`, time: 'الآن' });
+        }
+      } else if (kind === 'personal') {
+        const pd = state.personalDebts.find(d => d.id === id);
+        if (pd) {
+          pd.paidAmount = Math.min(pd.totalAmount, Math.round((pd.paidAmount + amt) * 100) / 100);
+          if (pd.paidAmount >= pd.totalAmount) pd.status = 'paid';
+          state.activities.unshift({ text: `سداد ${formatMoney(amt)} لـ ${pd.person} (${note})`, time: 'الآن' });
+        }
+      } else if (kind === 'obligation') {
+        const ob = state.obligations.find(o => o.id === id);
+        if (ob) {
+          ob.paid = Math.min(ob.amount, Math.round((ob.paid + amt) * 100) / 100);
+          state.activities.unshift({ text: `سداد التزام ${ob.title} بقيمة ${formatMoney(amt)}`, time: 'الآن' });
+        }
+      }
+
+      closeModal('payModal');
+      saveState();
+      showToast('تم تأكيد السداد وتحديث الأرصدة بنجاح');
+    }
+
+    // ADD / EDIT INSTALLMENT PLAN WITH UPFRONT & HALALA MERGING
+    function openAddInstallmentModal() {
+      document.getElementById('editInstId').value = '';
+      document.getElementById('instModalHeader').textContent = 'إضافة شراء بالتقسيط';
+      document.getElementById('instCompany').value = 'تمارا';
+      document.getElementById('instStore').value = '';
+      document.getElementById('instTotalAmount').value = 1000;
+      document.getElementById('instPrepaidAmount').value = 250;
+      document.getElementById('instMonthlyAmount').value = 250;
+      document.getElementById('instTotalMonths').value = 4;
+      recalcInstallmentPlan('monthly');
+      openModal('addInstallmentModal');
+    }
+
+    function openEditInstallmentModal(id) {
+      const inst = state.installments.find(i => i.id === id);
+      if (!inst) return;
+      document.getElementById('editInstId').value = inst.id;
+      document.getElementById('instModalHeader').textContent = 'تعديل خطة التقسيط';
+      document.getElementById('instCompany').value = inst.company;
+      document.getElementById('instStore').value = inst.store || '';
+      document.getElementById('instTotalAmount').value = inst.totalAmount;
+      document.getElementById('instPrepaidAmount').value = inst.prepaidAmount;
+      document.getElementById('instMonthlyAmount').value = inst.baseInstallment || inst.remaining;
+      document.getElementById('instTotalMonths').value = inst.totalMonths || 1;
+      document.getElementById('instNextDate').value = inst.nextDate;
+      recalcInstallmentPlan('monthly');
+      openModal('addInstallmentModal');
+    }
+
+    function recalcInstallmentPlan(changedField) {
+      const total = Number(document.getElementById('instTotalAmount').value) || 0;
+      const prepaid = Number(document.getElementById('instPrepaidAmount').value) || 0;
+      const monthlyEl = document.getElementById('instMonthlyAmount');
+      const monthsEl = document.getElementById('instTotalMonths');
+
+      let plan;
+      if (changedField === 'months') {
+        const remMonths = Math.max(1, (Number(monthsEl.value) || 1) - (prepaid > 0 ? 1 : 0));
+        plan = buildInstallmentSchedule(total, prepaid, null, remMonths);
+        monthlyEl.value = plan.baseInstallment;
+      } else {
+        plan = buildInstallmentSchedule(total, prepaid, Number(monthlyEl.value), null);
+        monthsEl.value = plan.totalMonths;
+      }
+
+      const mergeMsg = (plan.remainingMonths > 0 && plan.lastInstallment !== plan.baseInstallment)
+        ? `<div class="calc-row" style="color:var(--accent-amber); font-weight:800;"><span>القسط الأخير (شامل الهللات المتبقية):</span><span>${formatMoney(plan.lastInstallment)}</span></div>`
+        : '';
+
+      document.getElementById('instPreviewBox').innerHTML = `
+        <div class="calc-row"><span>المبلغ المتبقي بعد الدفعة المسبقة:</span><strong>${formatMoney(plan.remaining)}</strong></div>
+        <div class="calc-row"><span>إجمالي عدد الأقساط (الأشهر):</span><strong>${plan.totalMonths} أشهر (${plan.remainingMonths} متبقي)</strong></div>
+        <div class="calc-row"><span>قيمة القسط الشهري:</span><strong>${formatMoney(plan.baseInstallment)}</strong></div>
+        ${mergeMsg}
+      `;
+    }
+
+    function saveInstallmentPlan() {
+      const editId = document.getElementById('editInstId').value;
+      const company = document.getElementById('instCompany').value;
+      const store = document.getElementById('instStore').value || ('مشتريات ' + company);
+      const total = Number(document.getElementById('instTotalAmount').value) || 0;
+      const prepaid = Number(document.getElementById('instPrepaidAmount').value) || 0;
+      const monthly = Number(document.getElementById('instMonthlyAmount').value) || 0;
+      const nextDate = document.getElementById('instNextDate').value || '31 ديسمبر 2026';
+
+      if (total <= 0) {
+        showToast('يرجى إدخال المبلغ الكلي للشراء');
+        return;
+      }
+
+      const plan = buildInstallmentSchedule(total, prepaid, monthly, null);
+
+      if (editId) {
+        const existing = state.installments.find(i => i.id === editId);
+        if (existing) {
+          Object.assign(existing, { company, store, nextDate, ...plan });
+          state.activities.unshift({ text: `تعديل خطة تقسيط ${company} (${formatMoney(total)})`, time: 'الآن' });
+        }
+      } else {
+        state.installments.unshift({
+          id: 'inst_' + Date.now(),
+          company,
+          store,
+          nextDate,
+          daysLeftText: 'قريباً',
+          ...plan
+        });
+        state.activities.unshift({ text: `إضافة تقسيط جديد لدى ${company} بقيمة ${formatMoney(total)}`, time: 'الآن' });
+      }
+
+      closeModal('addInstallmentModal');
+      saveState();
+      showToast('تم حفظ خطة التقسيط بنجاح');
+    }
+
+    function openScheduleModal(id) {
+      const inst = state.installments.find(i => i.id === id);
+      if (!inst) return;
+      document.getElementById('scheduleModalTitle').textContent = `جدول أقساط ${inst.company}`;
+      document.getElementById('scheduleSummary').textContent = `الإجمالي: ${formatMoney(inst.totalAmount)} | المسدد مسبقاً: ${formatMoney(inst.prepaidAmount)} | المتبقي: ${formatMoney(inst.remaining)}`;
+
+      const list = document.getElementById('scheduleListContainer');
+      list.innerHTML = '';
+
+      if (inst.prepaidAmount > 0) {
+        list.innerHTML += `
+          <div class="schedule-item">
+            <span>الدفعة المسبقة (المسددة)</span>
+            <span class="badge badge-teal">${formatMoney(inst.prepaidAmount)} ✅</span>
+          </div>
+        `;
+      }
+
+      inst.schedule.forEach((s, i) => {
+        const isLast = i === inst.schedule.length - 1;
+        list.innerHTML += `
+          <div class="schedule-item">
+            <span>القسط المتبقي #${s.number} ${isLast ? '(القسط الأخير)' : ''}</span>
+            <strong>${formatMoney(s.amount)}</strong>
+          </div>
+        `;
+      });
+
+      openModal('scheduleModal');
+    }
+
+    // GENERIC ADD MODAL
+    function openQuickAddMenu() {
+      openAddModal('personal_debt');
+    }
+
+    function openAddModal(type) {
+      document.getElementById('genType').value = type;
+      toggleGenTypeFields();
+      openModal('genericAddModal');
+    }
+
+    function toggleGenTypeFields() {
+      const t = document.getElementById('genType').value;
+      if (t === 'installment') {
+        closeModal('genericAddModal');
+        openAddInstallmentModal();
+        return;
+      }
+      document.getElementById('genDebtDirectionGroup').style.display = t === 'personal_debt' ? 'block' : 'none';
+    }
+
+    function saveGenericItem() {
+      const t = document.getElementById('genType').value;
+      const title = document.getElementById('genTitle').value.trim();
+      const amount = Math.round((Number(document.getElementById('genAmount').value) || 0) * 100) / 100;
+      const date = document.getElementById('genDate').value || '5 يناير 2027';
+
+      if (!title || amount <= 0) {
+        showToast('يرجى إدخال الاسم والمبلغ');
+        return;
+      }
+
+      if (t === 'personal_debt') {
+        const dir = document.getElementById('genDebtDirection').value;
+        state.personalDebts.unshift({
+          id: 'pd_' + Date.now(),
+          person: title,
+          type: dir === 'owe' ? 'قرض شخصي' : 'مستحق لي',
+          direction: dir,
+          totalAmount: amount,
+          paidAmount: 0,
+          dueDate: date,
+          status: 'active',
+          note: ''
+        });
+        state.activities.unshift({ text: `إضافة دين شخصي (${title}) بقيمة ${formatMoney(amount)}`, time: 'الآن' });
+      } else if (t === 'obligation') {
+        state.obligations.unshift({
+          id: 'ob_' + Date.now(),
+          title,
+          amount,
+          paid: 0,
+          dueDate: date,
+          daysLeftText: 'قادم',
+          day: state.selectedDay
+        });
+        state.activities.unshift({ text: `إضافة التزام (${title}) بقيمة ${formatMoney(amount)}`, time: 'الآن' });
+      } else if (t === 'income') {
+        state.incomes.unshift({
+          id: 'inc_' + Date.now(),
+          title,
+          amount,
+          date,
+          recurring: true,
+          day: state.selectedDay
+        });
+        state.activities.unshift({ text: `إضافة دخل (${title}) بقيمة ${formatMoney(amount)}`, time: 'الآن' });
+      }
+
+      document.getElementById('genTitle').value = '';
+      document.getElementById('genAmount').value = '';
+      closeModal('genericAddModal');
+      saveState();
+      showToast('تمت الإضافة بنجاح');
+    }
+
+    // AI FINANCIAL ASSISTANT
+    function askAI(preset) {
+      const input = document.getElementById('aiInput');
+      const q = preset || input.value.trim();
+      if (!q) return;
+      input.value = '';
+
+      const log = document.getElementById('aiChatLog');
+      log.innerHTML += `<div class="msg msg-user">${q}</div>`;
+
+      const totalIncome = state.incomes.reduce((s, i) => s + Number(i.amount), 0);
+      const totalOblig = state.obligations.reduce((s, o) => s + Math.max(0, o.amount - o.paid), 0);
+      const totalPersonalOwe = state.personalDebts.filter(d => d.direction === 'owe').reduce((s, d) => s + (d.totalAmount - d.paidAmount), 0);
+      const totalOwedToMe = state.personalDebts.filter(d => d.direction === 'owed_to_me').reduce((s, d) => s + (d.totalAmount - d.paidAmount), 0);
+      const totalInst = state.installments.reduce((s, i) => s + Number(i.remaining), 0);
+
+      let ans = `بناءً على بياناتك المسجلة لشهر ديسمبر 2026:<br>• إجمالي الديون الشخصية المستحقة عليك: <b>${formatMoney(totalPersonalOwe)}</b><br>• المبالغ المستحقة لك عند الآخرين: <b>${formatMoney(totalOwedToMe)}</b><br>• إجمالي متبقي أقساط المشتريات (تابي/تمارا/مدفوع): <b>${formatMoney(totalInst)}</b><br>• الدخل الشهري: <b>${formatMoney(totalIncome)}</b> ويتبقى منه بعد الالتزامات (<b>${formatMoney(totalOblig)}</b>) مبلغ <b>${formatMoney(Math.max(0, totalIncome - totalOblig))}</b>.`;
+
+      log.innerHTML += `<div class="msg msg-ai">${ans}</div>`;
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function renderReportsAndLogs() {
+      const totalIncome = state.incomes.reduce((s, i) => s + Number(i.amount), 0);
+      const totalOblig = state.obligations.reduce((s, o) => s + Math.max(0, o.amount - o.paid), 0);
+      const totalPersonalOwe = state.personalDebts.filter(d => d.direction === 'owe').reduce((s, d) => s + (d.totalAmount - d.paidAmount), 0);
+      const totalOwedToMe = state.personalDebts.filter(d => d.direction === 'owed_to_me').reduce((s, d) => s + (d.totalAmount - d.paidAmount), 0);
+      const totalInst = state.installments.reduce((s, i) => s + Number(i.remaining), 0);
+
+      document.getElementById('reportSummaryContent').innerHTML = `
+        <div><strong>• إجمالي الديون المستحقة عليك:</strong> ${formatMoney(totalPersonalOwe)}</div>
+        <div><strong>• إجمالي المبالغ المستحقة لك:</strong> ${formatMoney(totalOwedToMe)}</div>
+        <div><strong>• إجمالي متبقي أقساط المشتريات:</strong> ${formatMoney(totalInst)}</div>
+        <div><strong>• إجمالي الدخل الشهري:</strong> ${formatMoney(totalIncome)}</div>
+        <div><strong>• إجمالي الالتزامات الشهرية:</strong> ${formatMoney(totalOblig)}</div>
+        <div><strong>• صافي السيولة المتاحة:</strong> ${formatMoney(Math.max(0, totalIncome - totalOblig))}</div>
+      `;
+
+      const actList = document.getElementById('activityLogList');
+      actList.innerHTML = state.activities.map(a => `
+        <div class="schedule-item">
+          <span>${a.text}</span>
+          <span style="font-size:11px; color:var(--text-muted);">${a.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      saveState();
+    }
+
+    function toggleHideAmounts() {
+      state.hideAmounts = !state.hideAmounts;
+      saveState();
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'debt-manager-backup.json';
+      a.click();
+      showToast('تم تصدير النسخة الاحتياطية');
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      showToast('تمت إعادة ضبط البيانات التجريبية');
+    }
+
+    function openModal(id) {
+      renderReportsAndLogs();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function renderAll() {
+      document.body.classList.toggle('dark', !!state.darkMode);
+      document.getElementById('themeStatus').textContent = state.darkMode ? 'ليلي' : 'نهاري';
+      document.getElementById('privacyStatus').textContent = state.hideAmounts ? 'مخفي' : 'ظاهر';
+
+      renderHome();
+      renderInstallments();
+      renderPersonalDebts();
+      renderObligationsAndIncome();
+      renderCalendar();
+      renderReportsAndLogs();
+    }
+
+    // Register Service Worker & PWA Install Prompt
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('installBanner').classList.add('show');
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('installBanner').classList.remove('show');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

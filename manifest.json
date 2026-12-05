@@ -1,0 +1,20 @@
+{
+  "name": "إدارة الديون | DEBT MANAGER",
+  "short_name": "إدارة الديون",
+  "description": "رفيقك الذكي لتنظيم الديون والأقساط والدخل والالتزامات المالية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F2A33",
+  "theme_color": "#0F2A33",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
